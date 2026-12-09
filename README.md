@@ -130,3 +130,7 @@ the site logo are design assets, not CMS image fields.
 | Yellow | `#E2FF04` |
 | Cream | `#FAFFF0` |
 | Dark | `#1a1a1a` |
+
+## Cobot Café tab
+
+The staff checkout builds as a separate set of static files. See the [Café tab setup and verification guide](cafe-tab/README.md).

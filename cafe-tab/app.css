@@ -1,0 +1,213 @@
+#jugglehub-cafe-tab {
+  --ct-ink: #172321;
+  --ct-muted: #4b625b;
+  --ct-cream: #f7f9f1;
+  --ct-paper: #fff;
+  --ct-line: #b6c8bc;
+  --ct-green: #075647;
+  --ct-soft-green: #e6f4ea;
+  --ct-lime: #e2ff04;
+  --ct-rust: #8d331e;
+  --ct-space: clamp(16px, 3vw, 36px);
+  box-sizing: border-box;
+  width: min(100%, 1140px);
+  margin: 0 auto;
+  padding: var(--ct-space);
+  border: 1px solid var(--ct-line);
+  border-radius: 16px;
+  background: var(--ct-cream);
+  color: var(--ct-ink);
+  font: 16px/1.45 'Nunito Sans', system-ui, sans-serif;
+  text-align: start;
+  accent-color: var(--ct-green);
+}
+
+#jugglehub-cafe-tab *, #jugglehub-cafe-tab *::before, #jugglehub-cafe-tab *::after { box-sizing: border-box; }
+#jugglehub-cafe-tab [hidden] { display: none !important; }
+#jugglehub-cafe-tab :focus-visible { outline: 3px solid var(--ct-green); outline-offset: 3px; }
+#jugglehub-cafe-tab ::selection { background: var(--ct-lime); color: var(--ct-ink); }
+#jugglehub-cafe-tab :is(h1, h2, p, ul) { margin: 0; color: inherit; }
+#jugglehub-cafe-tab ul { padding: 0; list-style: none; }
+#jugglehub-cafe-tab h1 {
+  margin-bottom: 22px;
+  padding: 0 0 13px;
+  border-bottom: 3px solid var(--ct-green);
+  font: 800 clamp(28px, 4vw, 40px)/1.1 'Nunito', system-ui, sans-serif;
+  letter-spacing: -.025em;
+}
+#jugglehub-cafe-tab h2 { font: 800 21px/1.2 'Nunito', system-ui, sans-serif; }
+#jugglehub-cafe-tab .ct-muted { color: var(--ct-muted); font-size: .9rem; }
+#jugglehub-cafe-tab .ct-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, .7fr);
+  gap: var(--ct-space);
+  align-items: start;
+}
+#jugglehub-cafe-tab .ct-work { min-width: 0; }
+#jugglehub-cafe-tab .ct-member { margin-bottom: 22px; }
+#jugglehub-cafe-tab label { display: block; margin: 0 0 6px; font-weight: 750; color: var(--ct-ink); }
+#jugglehub-cafe-tab .ct-search { position: relative; }
+#jugglehub-cafe-tab input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--ct-line);
+  border-radius: 8px;
+  background: var(--ct-paper);
+  color: var(--ct-ink);
+  caret-color: var(--ct-green);
+  font: inherit;
+}
+#jugglehub-cafe-tab input::placeholder { color: var(--ct-muted); opacity: 1; }
+#jugglehub-cafe-tab #ct-matches {
+  position: absolute;
+  z-index: 4;
+  inset: calc(100% + 6px) 0 auto;
+  max-height: min(36vh, 300px);
+  overflow-y: auto;
+  border: 1px solid var(--ct-line);
+  border-radius: 8px;
+  background: var(--ct-paper);
+  box-shadow: 0 7px 20px #17232124;
+}
+#jugglehub-cafe-tab .ct-option { display: grid; align-content: center; padding: 9px 12px; min-height: 46px; cursor: pointer; }
+#jugglehub-cafe-tab .ct-option + .ct-option { border-top: 1px solid var(--ct-line); }
+#jugglehub-cafe-tab .ct-option:not([aria-disabled="true"]):hover,
+#jugglehub-cafe-tab .ct-option[aria-selected="true"] { background: var(--ct-soft-green); }
+#jugglehub-cafe-tab .ct-option[aria-disabled="true"] { cursor: default; }
+#jugglehub-cafe-tab .ct-option-name { font-weight: 700; }
+#jugglehub-cafe-tab .ct-search-status { margin-top: 5px; min-height: 1.4em; }
+#jugglehub-cafe-tab .ct-section-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+#jugglehub-cafe-tab .ct-menu-status:not(:empty) { margin-top: 8px; }
+#jugglehub-cafe-tab .ct-menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  gap: 9px;
+  margin-top: 10px;
+}
+#jugglehub-cafe-tab button {
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  box-shadow: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: pointer;
+}
+#jugglehub-cafe-tab button:disabled { cursor: default; }
+#jugglehub-cafe-tab .ct-tile { position: relative; min-width: 0; }
+#jugglehub-cafe-tab .ct-add {
+  width: 100%;
+  min-height: 105px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 12px 12px 44px;
+  border-color: var(--ct-line);
+  background: var(--ct-paper);
+  text-align: start;
+}
+#jugglehub-cafe-tab .ct-add:not(:disabled):hover,
+#jugglehub-cafe-tab .ct-selected .ct-add { border-color: var(--ct-green); background: var(--ct-soft-green); }
+#jugglehub-cafe-tab .ct-add:disabled { color: var(--ct-muted); }
+#jugglehub-cafe-tab .ct-product-name { min-width: 0; overflow-wrap: anywhere; }
+#jugglehub-cafe-tab .ct-product-price { color: var(--ct-muted); font-size: .9rem; font-weight: 650; }
+#jugglehub-cafe-tab .ct-quantity {
+  position: absolute;
+  inset: auto 9px 9px auto;
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  min-height: 26px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: var(--ct-cream);
+  color: var(--ct-green);
+  pointer-events: none;
+}
+#jugglehub-cafe-tab .ct-selected .ct-quantity { background: var(--ct-green); color: white; }
+#jugglehub-cafe-tab .ct-minus {
+  position: absolute;
+  inset: auto auto 2px 2px;
+  width: 44px;
+  color: var(--ct-green);
+  font-size: 19px;
+}
+#jugglehub-cafe-tab .ct-minus:not(:disabled):hover { background: var(--ct-paper); }
+#jugglehub-cafe-tab .ct-order {
+  position: sticky;
+  top: 12px;
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid var(--ct-line);
+  border-radius: 12px;
+  background: var(--ct-paper);
+}
+#jugglehub-cafe-tab .ct-payer { margin: 4px 0 12px; overflow-wrap: anywhere; }
+#jugglehub-cafe-tab .ct-line, #jugglehub-cafe-tab .ct-empty { padding: 10px 0; border-top: 1px solid var(--ct-line); }
+#jugglehub-cafe-tab .ct-line-heading, #jugglehub-cafe-tab .ct-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+#jugglehub-cafe-tab .ct-line-heading span { min-width: 0; overflow-wrap: anywhere; }
+#jugglehub-cafe-tab .ct-line-heading strong, #jugglehub-cafe-tab .ct-total strong {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#jugglehub-cafe-tab .ct-line-state { display: block; margin-top: 4px; font-size: .84rem; font-weight: 750; }
+#jugglehub-cafe-tab :is(.ct-confirmed, .ct-reconciled) { color: var(--ct-green); }
+#jugglehub-cafe-tab :is(.ct-rejected, .ct-unconfirmed, .ct-unavailable) { color: var(--ct-rust); }
+#jugglehub-cafe-tab .ct-line-detail { color: var(--ct-muted); font-size: .84rem; margin-top: 4px; }
+#jugglehub-cafe-tab .ct-recovery { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+#jugglehub-cafe-tab .ct-total {
+  padding: 13px 0;
+  border-top: 2px solid var(--ct-green);
+  font-weight: 700;
+}
+#jugglehub-cafe-tab .ct-total strong { font-size: 1.35rem; }
+#jugglehub-cafe-tab .ct-submit {
+  width: 100%;
+  min-height: 48px;
+  border-color: var(--ct-ink);
+  background: var(--ct-lime);
+  color: var(--ct-ink);
+  overflow-wrap: anywhere;
+}
+#jugglehub-cafe-tab .ct-submit:not(:disabled):hover { background: #d3eb08; }
+#jugglehub-cafe-tab .ct-submit:disabled { border-color: var(--ct-line); background: var(--ct-cream); color: var(--ct-muted); }
+#jugglehub-cafe-tab .ct-secondary { border-color: var(--ct-line); background: var(--ct-paper); color: var(--ct-green); font-size: .85rem; }
+#jugglehub-cafe-tab .ct-secondary:not(:disabled):hover { background: var(--ct-soft-green); }
+#jugglehub-cafe-tab .ct-secondary:disabled { color: var(--ct-muted); }
+#jugglehub-cafe-tab .ct-feedback {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--ct-line);
+  border-radius: 7px;
+  background: var(--ct-soft-green);
+  color: var(--ct-green);
+  overflow-wrap: anywhere;
+}
+#jugglehub-cafe-tab .ct-feedback:empty { margin: 0; padding: 0; border: 0; }
+#jugglehub-cafe-tab .ct-feedback:is([data-tone="error"], [data-tone="warning"]) {
+  border-color: #ba8f7a;
+  background: #fff0e3;
+  color: #692e1b;
+}
+@media (max-width: 740px) {
+  #jugglehub-cafe-tab { padding-bottom: 12px; }
+  #jugglehub-cafe-tab .ct-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  #jugglehub-cafe-tab .ct-order { position: sticky; top: auto; bottom: 0; z-index: 1; padding: 12px; }
+  #jugglehub-cafe-tab .ct-lines { max-height: min(26vh, 220px); overflow-y: auto; }
+}
