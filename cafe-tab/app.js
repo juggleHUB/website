@@ -387,7 +387,7 @@ async function start() {
   target.append(root);
   try {
     const session = embeddedSession(CAFE_CONFIG);
-    const client = cobotClient(session, CAFE_CONFIG.zeroVatProductIds, CAFE_CONFIG.timeout);
+    const client = cobotClient(session, CAFE_CONFIG.timeout);
     await client.authorize();
     message.remove();
     mount(root, client);

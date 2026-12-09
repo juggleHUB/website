@@ -14,7 +14,7 @@ let cafe;
 
 test.beforeAll(async () => {
   directory = await mkdtemp(join(tmpdir(), 'jugglehub-cafe-test-'));
-  assets = await buildCafeTab(directory, { spaceId, spaceOrigin: origin, zeroVatProductIds: ['approved-zero'], timeout: 1750 });
+  assets = await buildCafeTab(directory, { spaceId, spaceOrigin: origin, timeout: 1750 });
 });
 
 test.afterAll(async () => {
@@ -237,17 +237,18 @@ for (const status of [401, 403]) {
   });
 }
 
-test('an approved empty tax array posts explicit zero VAT', async ({ page }) => {
-  const approved = products.unknown();
-  approved.id = 'approved-zero';
-  approved.attributes.name = 'Approved water';
-  cafe.products.push(approved);
+test('the Cobot catalog supplies zero VAT only for a consistent untaxed price', async ({ page }) => {
+  cafe.products.push(products.untaxed(), products.inconsistent());
   await cafe.visit();
   await choose(page);
-  await add(page, 'Approved water').click();
+  await expect(page.locator('.ct-menu-status')).toContainText('Unknown VAT');
+  await expect(page.locator('.ct-menu-status')).toContainText('Inconsistent VAT');
+  await expect(add(page, 'Unknown VAT')).toHaveCount(0);
+  await expect(add(page, 'Inconsistent VAT')).toHaveCount(0);
+  await add(page, 'Untaxed water').click();
   await checkout(page).click();
   await expect(feedback(page)).toContainText(/1\.25.*added/);
-  expect(cafe.charges.map(charge => charge.body)).toEqual([{ ...water, description: 'Approved water' }]);
+  expect(cafe.charges.map(charge => charge.body)).toEqual([{ ...water, description: 'Untaxed water' }]);
 });
 
 test('reload during a write starts with an empty cart and does not send the sale again', async ({ page }) => {

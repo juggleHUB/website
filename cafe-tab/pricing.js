@@ -25,7 +25,7 @@ export function lineGross(product, quantity) {
   return net + vat;
 }
 
-export function catalogProduct(resource, zeroVatProductIds) {
+export function catalogProduct(resource) {
   const { name, pricing } = resource.attributes ?? {};
   const price = pricing?.price;
   if (!resource.id || resource.type !== 'products' || (typeof name !== 'string' || !name.trim()) || price?.currency !== 'EUR'
@@ -34,8 +34,8 @@ export function catalogProduct(resource, zeroVatProductIds) {
   const netCents = cents(price.net);
   const grossCents = cents(price.gross);
   const taxes = price.taxes;
-  const rate = taxes?.length === 1 ? decimal(taxes[0]?.rate)
-    : Array.isArray(taxes) && !taxes.length && zeroVatProductIds.has(resource.id) ? decimal('0') : null;
+  if (!Array.isArray(taxes) || taxes.length > 1) return null;
+  const rate = decimal(taxes.length ? taxes[0]?.rate : '0');
   if (netCents === null || grossCents === null || !rate || rate.units > rate.scale * 100n) return null;
   const product = { id: resource.id, name, net: decimal(price.net).text, netCents, grossCents, rate };
   return lineGross(product, 1) === grossCents ? product : null;

@@ -26,7 +26,6 @@ Set these public build values on each site's Netlify build environment, or suppl
 | --- | --- |
 | `CAFE_SPACE_ID` | Exact API v2 space ID from the Cobot navigation meta tag or the current user's `adminOf` relationship. |
 | `CAFE_SPACE_ORIGIN` | Exact HTTPS origin where staff use the Cobot space, without a trailing slash. The app binds both this origin and the space ID before making requests. |
-| `CAFE_ZERO_VAT_PRODUCT_IDS` | Optional comma-separated list of Café product IDs whose empty tax arrays the billing owner has approved as zero VAT for this space. Products with an explicit 0% tax rate work without this setting. |
 
 Set the Netlify build command to `npm run build:cafe` and the publish directory to `dist/cafe-tab`. The output contains the classic JavaScript bundle, scoped CSS, a standalone signed-out page, and `assets.json` with the hashed asset filenames. Deploy a prebuilt folder manually if the Netlify project has no Git integration. Use the deployment permalink and the filenames from its `assets.json` when registering the assets. The embedded page needs public HTTPS access to those two static files. [Netlify deploy overview](https://docs.netlify.com/deploy/deploy-overview/)
 
@@ -36,7 +35,7 @@ CAFE_SPACE_ORIGIN='https://<isolated-subdomain>.cobot.me' \
 npm run build:cafe
 ```
 
-Use a dedicated **Café** category and approved EUR prices. The app requires one configured unit per item, a net price in cents, and a single explicit tax rate or an approved zero-VAT product ID. A product whose catalog gross price disagrees with its net price and VAT is unavailable in checkout. The app shows catalog gross unit prices and estimates the order total by rounding VAT per extended line.
+Set the approved EUR prices and VAT rates under **Products → Products & Services** in Cobot and assign the items to the **Café** category. The app requires one configured unit per item, a net price in cents, and at most one tax rate. An empty tax list means 0% VAT when the catalog net and gross prices are equal. Items with missing tax data or inconsistent prices are unavailable in checkout. The app shows catalog gross unit prices and estimates the order total by rounding VAT per extended line.
 
 ## Register in Cobot
 

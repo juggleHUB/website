@@ -59,10 +59,9 @@ async function validationDetail(response) {
   return detail ? ` ${detail.replace(/\s+/g, ' ').trim().slice(0, 160)}` : '';
 }
 
-export function cobotClient(session, zeroVatProductIds = [], timeout = 12000) {
+export function cobotClient(session, timeout = 12000) {
   const { token, spaceId, origin } = session;
   const spacePath = `/spaces/${encodeURIComponent(spaceId)}`;
-  const approvedZeroVat = new Set(zeroVatProductIds);
   let readAfter = 0;
 
   async function fetchCobot(url, options = {}, signal) {
@@ -148,7 +147,7 @@ export function cobotClient(session, zeroVatProductIds = [], timeout = 12000) {
       for (const resource of data) {
         const category = resource.relationships?.category?.data;
         if (!category || !categories.has(`${category.type}:${category.id}`)) continue;
-        const product = catalogProduct(resource, approvedZeroVat);
+        const product = catalogProduct(resource);
         if (product) products.set(product.id, product);
         else unavailable.add(resource.attributes?.name || 'Unnamed product');
       }

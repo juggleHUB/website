@@ -51,7 +51,6 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const {
     CAFE_SPACE_ID: spaceId = '',
     CAFE_SPACE_ORIGIN: spaceOrigin = '',
-    CAFE_ZERO_VAT_PRODUCT_IDS: zeroVatIds = '',
   } = process.env;
   if (!/^[\w-]+$/.test(spaceId) || !/^https:\/\/[a-z\d][a-z\d.-]+(?::\d+)?$/i.test(spaceOrigin)
     || new URL(spaceOrigin).origin !== spaceOrigin) {
@@ -59,8 +58,6 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   }
   const outdir = join(root, 'dist', 'cafe-tab');
   await rm(outdir, { recursive: true, force: true });
-  const assets = await buildCafeTab(outdir, {
-    spaceId, spaceOrigin, zeroVatProductIds: zeroVatIds.split(',').map(id => id.trim()).filter(Boolean),
-  });
+  const assets = await buildCafeTab(outdir, { spaceId, spaceOrigin });
   console.log(`Café tab assets in dist/cafe-tab: ${assets.js}, ${assets.css}`);
 }

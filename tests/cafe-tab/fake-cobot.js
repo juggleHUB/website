@@ -32,7 +32,10 @@ function product(id, name, net, gross, rate, category = 'cafe', unit = 'person')
       name,
       pricing: {
         unit, quantity: '1.0',
-        price: { net, gross, currency: 'EUR', taxes: rate === null ? [] : [{ name: 'VAT', rate }] },
+        price: {
+          net, gross, currency: 'EUR',
+          taxes: rate === undefined ? undefined : rate === null ? [] : [{ name: 'VAT', rate }],
+        },
       },
     },
     relationships: { category: { data: { type: 'productCategories', id: category } } },
@@ -44,7 +47,9 @@ export const products = {
   cookie: () => product('cookie', 'Cookie', '2.15', '2.30', '7'),
   water: () => product('water', 'Water', '1.25', '1.25', '0'),
   room: () => product('room', 'Meeting room', '10.00', '11.90', '19', 'office'),
-  unknown: () => product('unknown', 'Unknown VAT', '1.25', '1.25', null),
+  unknown: () => product('unknown', 'Unknown VAT', '1.25', '1.25', undefined),
+  untaxed: () => product('untaxed', 'Untaxed water', '1.25', '1.25', null),
+  inconsistent: () => product('inconsistent', 'Inconsistent VAT', '1.25', '1.50', null),
 };
 
 function deferred() {
